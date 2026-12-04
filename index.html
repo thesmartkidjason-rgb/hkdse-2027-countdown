@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DSE 2027" />
+  <meta name="theme-color" content="#080d1a" id="metaThemeColor" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-180.png" />
+  <title>2027 HKDSE Countdown &amp; Study Command Center</title>
+  <style>
+:root {
+  --bg: #080d1a;
+  --bg-elevated: #0f172a;
+  --card: #111c33;
+  --card-hover: #162340;
+  --card-subtle: rgba(30, 41, 59, 0.55);
+  --glass: rgba(15, 23, 42, 0.84);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --primary: #38bdf8;
+  --primary-glow: rgba(56, 189, 248, 0.18);
+  --urgent: #fb7185;
+  --urgent-bg: rgba(251, 113, 133, 0.12);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --accent-purple: #a78bfa;
+  --shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+}
+
+html[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f8fafc;
+  --card-subtle: #f1f5f9;
+  --glass: rgba(255, 255, 255, 0.88);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --primary: #0284c7;
+  --primary-glow: rgba(2, 132, 199, 0.12);
+  --urgent: #e11d48;
+  --urgent-bg: rgba(225, 29, 72, 0.09);
+  --warning: #d97706;
+  --warning-bg: rgba(217, 119, 6, 0.1);
+  --success: #059669;
+  --success-bg: rgba(5, 150, 105, 0.1);
+  --accent-purple: #7c3aed;
+  --shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, var(--primary-glow), transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(251, 113, 133, 0.09), transparent 35%);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Respect iPhone Dynamic Island / Notch & Home Indicator */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+blockquote, p, td, .selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button, input, select, label {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari auto-zoom on input focus */
+@media (pointer: coarse) {
+  input[type="text"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1rem 1.15rem 0;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.95rem;
+  margin-bottom: 1.05rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px var(--primary-glow);
+}
+
+.brand h1 {
+  font-size: 1.12rem;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  color: var(--warning);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.sim-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sim-wrap input[type="date"] {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.48rem 0.88rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 620;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:hover {
+  background: var(--card-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: transparent;
+  color: #061325;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .btn-primary {
+  color: #ffffff;
+}
+
+.btn-urgent {
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.28);
+}
+
+.btn-xs {
+  min-height: 30px;
+  padding: 0.24rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+}
+
+.sim-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--warning-bg);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--warning);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.sim-banner.active {
+  display: flex;
+}
+
+/* Main Hero Grid: Left Countdown + Right Daily Quote */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 1.05rem;
+  margin-bottom: 1.1rem;
+}
+
+/* iPad Portrait & Narrow Split View */
+@media (max-width: 920px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card {
+  border-top: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.quote-card {
+  border-top: 3px solid var(--urgent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+}
+
+/* Horizontal Scrollable Pills on Touch Devices */
+.subject-pills {
+  display: flex;
+  gap: 0.42rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 0.15rem;
+}
+
+.subject-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-subtle);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 620;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill.active {
+  background: var(--primary-glow);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.hero-subject-title {
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-exam-date {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Big Countdown Digits */
+.countdown-boxes {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+@media (max-width: 520px) {
+  .countdown-boxes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cd-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.82rem 0.6rem;
+  text-align: center;
+}
+
+.cd-box.primary-day {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: linear-gradient(180deg, var(--primary-glow), var(--bg-elevated));
+}
+
+.cd-num {
+  font-size: 2.25rem;
+  font-weight: 850;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.cd-box.primary-day .cd-num {
+  color: var(--primary);
+  font-size: 2.55rem;
+}
+
+.cd-label {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 650;
+}
+
+/* Reality Check + Today's Remaining Time */
+.urgency-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .urgency-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.urgency-tile {
+  background: var(--card-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.85rem;
+}
+
+.urgency-tile-label {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.urgency-tile-val {
+  font-size: 0.96rem;
+  font-weight: 750;
+}
+
+.urgency-highlight {
+  color: var(--urgent);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Quote Card Styling */
+.quote-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.quote-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--urgent);
+}
+
+.tone-tabs {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tone-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tone-btn {
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tone-btn.active {
+  background: var(--urgent-bg);
+  border-color: var(--urgent);
+  color: var(--urgent);
+}
+
+.quote-body {
+  padding: 0.3rem 0;
+}
+
+.quote-text {
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.48;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.quote-author {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.quote-mission {
+  background: var(--urgent-bg);
+  border: 1px solid rgba(251, 113, 133, 0.26);
+  border-radius: var(--radius-md);
+  padding: 0.72rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.quote-mission strong {
+  color: var(--urgent);
+  display: block;
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.14rem;
+}
+
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.custom-quote-drawer {
+  display: none;
+  margin-top: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  gap: 0.5rem;
+}
+
+.custom-quote-drawer.open {
+  display: grid;
+}
+
+.input-field {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.52rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Strategic Phase Banner */
+.phase-banner {
+  margin-bottom: 1.1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(167, 139, 250, 0.08));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.phase-info h2 {
+  font-size: 0.98rem;
+  font-weight: 750;
+  margin-bottom: 0.18rem;
+}
+
+.phase-info p {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.phase-countdown-chip {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Section Headers */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin: 1.35rem 0 0.8rem;
+}
+
+.section-head h2 {
+  font-size: 1.08rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.section-head span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* 6 Subject Cards Grid */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .subjects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.subject-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.subject-card.finished {
+  opacity: 0.65;
+}
+
+.subj-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.subj-tag {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  margin-bottom: 0.28rem;
+}
+
+.subj-name {
+  font-size: 1.03rem;
+  font-weight: 750;
+}
+
+.subj-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.subj-days-box {
+  text-align: right;
+}
+
+.subj-days-num {
+  font-size: 1.62rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.subj-days-unit {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.subj-tip {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.44;
+}
+
+.subj-readiness {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.subj-readiness-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+}
+
+.subj-readiness input[type="range"] {
+  width: 100%;
+  height: 24px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Study Sprint + Daily Non-Negotiables Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 860px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timer-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  margin: 0.8rem 0;
+}
+
+.timer-clock {
+  font-size: 2.45rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 0.75rem;
+}
+
+.todo-list {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.55rem 0.78rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.todo-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.todo-item.done span {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+/* Key Bi-Weekly Milestones 4-Card Strip */
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.05rem;
+}
+
+@media (max-width: 980px) {
+  .milestones-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .milestones-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ms-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ms-card.next-up {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-glow);
+}
+
+.ms-card.passed {
+  opacity: 0.6;
+}
+
+.ms-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.ms-title {
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.ms-desc {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  line-height: 1.44;
+}
+
+/* Countdown Matrix Table */
+.table-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: var(--shadow);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  font-size: 0.83rem;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 0.72rem 0.82rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.matrix-table th {
+  background: var(--bg-elevated);
+  font-size: 0.76rem;
+  font-weight: 750;
+  color: var(--text-muted);
+}
+
+.matrix-table th small {
+  display: block;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-top: 0.1rem;
+}
+
+.matrix-table tr.row-past td {
+  color: var(--text-dim);
+  text-decoration: line-through;
+  background: rgba(15, 23, 42, 0.18);
+}
+
+.matrix-table tr.row-past td:first-child {
+  text-decoration: none;
+}
+
+.matrix-table tr.row-today td {
+  background: var(--primary-glow);
+  font-weight: 800;
+  color: var(--primary);
+  border-top: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+.matrix-table tr.row-key td:first-child {
+  font-weight: 750;
+}
+
+.row-tag {
+  display: inline-block;
+  font-size: 0.67rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  margin-left: 0.35rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.tag-past {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-dim);
+}
+
+.tag-key {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.tag-today {
+  background: var(--primary);
+  color: #061325;
+}
+
+html[data-theme="light"] .tag-today {
+  color: #ffffff;
+}
+
+.cell-finished {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.cell-urgent {
+  color: var(--urgent);
+  font-weight: 750;
+}
+
+/* iPhone & Narrow iPad Split-View Frosted Bottom Tab Bar */
+.ios-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    padding: 0.85rem 0.9rem 0;
+  }
+
+  .hide-on-phone {
+    display: none !important;
+  }
+
+  body[data-mobile-tab="today"] .mob-sec-sprint,
+  body[data-mobile-tab="today"] .mob-sec-papers,
+  body[data-mobile-tab="today"] .mob-sec-matrix {
+    display: none !important;
+  }
+
+  body[data-mobile-tab="sprint"] .mob-sec-today,
+  body[data-mobile-tab="sprint"] .mob-sec-papers,
+  body[data-mobile-tab="sprint"] .mob-sec-matrix {
+    display: none !important;
+  }
+
+  body[data-mobile-tab="papers"] .mob-sec-today,
+  body[data-mobile-tab="papers"] .mob-sec-sprint,
+  body[data-mobile-tab="papers"] .mob-sec-matrix {
+    display: none !important;
+  }
+
+  body[data-mobile-tab="matrix"] .mob-sec-today,
+  body[data-mobile-tab="matrix"] .mob-sec-sprint,
+  body[data-mobile-tab="matrix"] .mob-sec-papers {
+    display: none !important;
+  }
+
+  .ios-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-top: 1px solid var(--border-strong);
+    padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ios-tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.16rem;
+    padding: 0.35rem 0.2rem;
+    font-family: inherit;
+    font-size: 0.69rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .ios-tab-btn .tab-ico {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .ios-tab-btn.active {
+    color: var(--primary);
+  }
+}
+
+/* iPad / iPhone Full-Screen Desk Stand Clock Overlay */
+.desk-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 15%, var(--primary-glow), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(251, 113, 133, 0.12), transparent 45%);
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px))
+           calc(1.5rem + env(safe-area-inset-right, 0px))
+           calc(1.25rem + env(safe-area-inset-bottom, 0px))
+           calc(1.5rem + env(safe-area-inset-left, 0px));
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.desk-overlay.open {
+  display: flex;
+}
+
+.desk-center {
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.desk-days {
+  font-size: clamp(3.4rem, 11vw, 6.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--primary);
+}
+
+.desk-subclock {
+  font-size: clamp(1.25rem, 3.6vw, 2.1rem);
+  font-weight: 750;
+  color: var(--text-muted);
+}
+
+.desk-quote {
+  font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.45;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.desk-sprint-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 0 auto;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+}
+
+/* Modal Sheet (iOS Install Guide + Sync + Calendar) */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 540px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 1rem;
+}
+
+.step-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+html, body {
+  overscroll-behavior-y: none;
+}
+.a2hs-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 0.95rem;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14));
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  font-size: 0.82rem;
+}
+.a2hs-banner.show {
+  display: flex;
+}
+@media (max-width: 600px) {
+  .brand h1 { font-size: 1rem; }
+  .brand-icon { width: 36px; height: 36px; }
+  .btn-icon-only span.lbl { display: none; }
+}
+
+</style>
+</head>
+<body data-mobile-tab="today">
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon-180.png" alt="DSE 2027" class="brand-icon" />
+        <div style="min-width: 0;">
+          <h1>2027 HKDSE Countdown</h1>
+          <div class="brand-sub tabular" id="liveNowDisplay">Loading Hong Kong Time...</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="streak-pill tabular" title="Consecutive days with a logged study sprint">
+          <span>🔥</span>
+          <span id="streakDisplay">0d</span>
+          <span>•</span>
+          <span id="todayMinutesDisplay">0m today</span>
+        </div>
+
+        <button id="deskStandBtn" class="btn btn-icon-only" type="button" title="Full-screen Desk Clock for iPad / iPhone stand (keeps screen awake)">
+          🖥️ <span class="lbl">Desk Clock</span>
+        </button>
+
+        <button class="btn btn-icon-only" id="iosHubBtn" type="button" title="Add to iPhone/iPad Home Screen, sync to Apple Calendar, or transfer progress">
+          ⚙️ <span class="lbl">Settings</span>
+        </button>
+
+        <label class="sim-wrap hide-on-phone" title="Simulate any future milestone date">
+          <span>Preview:</span>
+          <input type="date" id="simDateInput" min="2026-10-12" max="2027-05-05" />
+        </label>
+
+        <button class="btn" id="themeToggleBtn" type="button">☀️</button>
+      </div>
+    </header>
+<div class="a2hs-banner" id="a2hsBanner">
+  <div>
+    <strong style="color: var(--primary);">📲 Add to iPhone / iPad Home Screen:</strong>
+    Tap Safari&#39;s <strong>Share [↑]</strong> button, then tap <strong>Add to Home Screen</strong> for the full-screen offline app.
+  </div>
+  <button class="btn btn-xs" id="closeA2hsBtn" type="button">✕</button>
+</div>
+
+
+    <!-- Simulation Banner -->
+    <div class="sim-banner" id="simBanner">
+      <span id="simBannerText">Previewing future date</span>
+      <button class="btn btn-xs" id="resetSimBtn" type="button">Live Clock</button>
+    </div>
+
+    <!-- MOBILE TAB: TODAY (Phase + Hero Countdown + Daily Quote) -->
+    <div class="mob-sec-today">
+      <section class="phase-banner" id="phaseBanner">
+        <div class="phase-info">
+          <h2 id="phaseTitle">Calculating Strategic Phase...</h2>
+          <p id="phaseDesc">Loading milestone roadmap...</p>
+        </div>
+        <div class="phase-countdown-chip tabular" id="phaseChip">-- days</div>
+      </section>
+
+      <section class="hero-grid">
+        <!-- Left: Countdown Hero -->
+        <div class="card hero-card">
+          <div class="subject-pills" id="heroSubjectPills"></div>
+
+          <div class="hero-header">
+            <div>
+              <div class="hero-eyebrow" id="heroEyebrow">NEXT UPCOMING PAPER</div>
+              <div class="hero-subject-title" id="heroSubjectTitle">English 1 &amp; 2</div>
+            </div>
+            <div class="hero-exam-date" id="heroExamDate">9 Apr 2027 (Fri) • 08:30 AM</div>
+          </div>
+
+          <div class="countdown-boxes tabular">
+            <div class="cd-box primary-day">
+              <div class="cd-num" id="cdCalendarDays">126</div>
+              <div class="cd-label">Calendar Days</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-num" id="cdHours">00</div>
+              <div class="cd-label">Hours (to 8:30)</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-num" id="cdMinutes">00</div>
+              <div class="cd-label">Minutes</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-num" id="cdSeconds">00</div>
+              <div class="cd-label">Seconds</div>
+            </div>
+          </div>
+
+          <div class="urgency-strip tabular">
+            <div class="urgency-tile">
+              <div class="urgency-tile-label">
+                <span>Effective Time Per Subject</span>
+                <span id="remainingPapersLabel">6 papers left</span>
+              </div>
+              <div class="urgency-tile-val">
+                Only <span class="urgency-highlight" id="daysPerPaperVal">21.0 days</span> / paper
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="overallJourneyBar" style="width: 30%; background: var(--primary);"></div>
+              </div>
+            </div>
+
+            <div class="urgency-tile">
+              <div class="urgency-tile-label">
+                <span>Today Slipping Away</span>
+                <span id="todayPctGone">0% gone</span>
+              </div>
+              <div class="urgency-tile-val">
+                <span class="urgency-highlight" id="todayRemainingClock">--h --m --s</span> left tonight
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="todayGoneBar" style="width: 75%; background: var(--urgent);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Daily Quote & Anti-Procrastination Engine -->
+        <div class="card quote-card">
+          <div class="quote-top">
+            <div class="quote-badge" id="quoteModeLabel">⚡ Daily Study Wake-Up</div>
+            <div class="tone-tabs" id="quoteToneTabs">
+              <button class="tone-btn active" data-tone="all" type="button">All</button>
+              <button class="tone-btn" data-tone="wake-up" type="button">Tough Love</button>
+              <button class="tone-btn" data-tone="grit" type="button">Steady Grit</button>
+              <button class="tone-btn" data-tone="strategy" type="button">DSE Strategy</button>
+              <button class="tone-btn" data-tone="saved" type="button">Saved ★</button>
+            </div>
+          </div>
+
+          <div class="quote-body">
+            <blockquote class="quote-text" id="quoteText">Loading today's study quote...</blockquote>
+            <div class="quote-author" id="quoteAuthor">— HKDSE Mentor</div>
+          </div>
+
+          <div class="quote-mission">
+            <strong>Immediate Action Challenge</strong>
+            <span id="quoteAction">Open one past paper and complete 5 questions before touching your phone.</span>
+          </div>
+
+          <div>
+            <div class="quote-actions">
+              <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                <button class="btn btn-urgent" id="urgeMeBtn" type="button">🔥 Urge Me Now</button>
+                <button class="btn btn-primary" id="startFromQuoteBtn" type="button">▶ 25m Sprint</button>
+              </div>
+              <div style="display: flex; gap: 0.4rem;">
+                <button class="btn" id="saveQuoteBtn" type="button" title="Save/Bookmark this quote">☆ Save</button>
+                <button class="btn" id="toggleCustomQuoteBtn" type="button" title="Add your own personal goal">+ My Why</button>
+              </div>
+            </div>
+
+            <div class="custom-quote-drawer" id="customQuoteDrawer">
+              <input class="input-field" id="customQuoteInput" type="text" maxlength="220" placeholder="Write a personal reminder (e.g., 'Get into HKU Business — don't waste tonight!')" />
+              <div style="display: flex; justify-content: flex-end; gap: 0.45rem;">
+                <button class="btn btn-xs" id="TodayQuoteResetBtn" type="button">Today's Quote</button>
+                <button class="btn btn-primary btn-xs" id="addCustomQuoteBtn" type="button">Save Personal Quote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MOBILE TAB: SPRINT (Focus Sprint Timer + Daily Non-Negotiable Tasks) -->
+    <section class="tools-grid mob-sec-sprint" id="studyToolsSection">
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <h3 style="font-size: 1rem; font-weight: 750;">⏱️ Focus Sprint Timer</h3>
+          <select id="timerSubjectSelect" class="input-field" style="width: auto; min-height: 36px; padding: 0.25rem 0.6rem; font-size: 0.82rem;"></select>
+        </div>
+
+        <div class="timer-display tabular">
+          <div>
+            <div class="timer-clock" id="timerClock">25:00</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);" id="timerStatusText">Keeps iPhone/iPad screen awake while active</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button class="btn btn-primary" id="timerStartPauseBtn" type="button">Start</button>
+            <button class="btn" id="timerResetBtn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button class="pill active" data-mins="25" type="button">25m Pomodoro</button>
+          <button class="pill" data-mins="50" type="button">50m Deep Drill</button>
+          <button class="pill" data-mins="75" type="button">75m Timed Paper</button>
+          <button class="pill" data-mins="5" type="button">5m Breather</button>
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);" id="subjectMinutesSummary"></div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <h3 style="font-size: 1rem; font-weight: 750;">🎯 Today's Study Targets</h3>
+          <span style="font-size: 0.78rem; color: var(--text-muted);" id="todoProgressLabel">0 / 3 done</span>
+        </div>
+
+        <div style="display: flex; gap: 0.45rem; margin-top: 0.75rem;">
+          <input class="input-field" id="todoInput" type="text" maxlength="120" placeholder="Add target (e.g., 2023 Physics P1 Q1–5 timed)..." />
+          <button class="btn btn-primary" id="addTodoBtn" type="button">Add</button>
+        </div>
+
+        <ul class="todo-list" id="todoList"></ul>
+      </div>
+    </section>
+
+    <!-- MOBILE TAB: PAPERS (All 6 HKDSE Papers Grid) -->
+    <div class="mob-sec-papers">
+      <div class="section-head">
+        <h2>📚 Your 6 HKDSE 2027 Papers</h2>
+        <span>Tap any paper to focus countdown • Drag slider to track readiness</span>
+      </div>
+      <section class="subjects-grid" id="subjectsGrid"></section>
+    </div>
+
+    <!-- MOBILE TAB: MATRIX (Key Milestones + Full Bi-Weekly Matrix) -->
+    <div class="mob-sec-matrix">
+      <div class="section-head">
+        <h2>🚩 Key Bi-Weekly Strategic Milestones</h2>
+        <span>Your 4 major gear-shifts from December 2026 to April 2027</span>
+      </div>
+      <section class="milestones-grid" id="keyMilestonesGrid"></section>
+
+      <div class="section-head">
+        <h2>📅 2027 HKDSE Bi-Weekly Countdown Matrix</h2>
+        <span>Swipe horizontally on iPhone • Past rows crossed off automatically</span>
+      </div>
+      <section class="table-wrap">
+        <table class="matrix-table tabular">
+          <thead id="matrixHead"></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- iPhone / Compact Split-View Bottom Tab Bar -->
+  <nav class="ios-bottom-nav" id="iosBottomNav" aria-label="Primary Navigation">
+    <button class="ios-tab-btn active" data-mob-tab="today" type="button">
+      <span class="tab-ico">⚡</span>
+      <span>Today</span>
+    </button>
+    <button class="ios-tab-btn" data-mob-tab="sprint" type="button">
+      <span class="tab-ico">⏱️</span>
+      <span>Sprint</span>
+    </button>
+    <button class="ios-tab-btn" data-mob-tab="papers" type="button">
+      <span class="tab-ico">📚</span>
+      <span>6 Papers</span>
+    </button>
+    <button class="ios-tab-btn" data-mob-tab="matrix" type="button">
+      <span class="tab-ico">📅</span>
+      <span>Matrix</span>
+    </button>
+  </nav>
+
+  <!-- iPad / iPhone Full-Screen Desk Stand Clock Overlay -->
+  <aside class="desk-overlay" id="deskOverlay">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+      <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 650;" id="deskWakeBadge">
+        🔆 Screen Awake Mode • Ideal for iPad Smart Folio / Desk Stand
+      </span>
+      <button class="btn" id="closeDeskBtn" type="button">✕ Exit Desk Mode</button>
+    </div>
+
+    <div class="desk-center tabular">
+      <div>
+        <div class="hero-eyebrow" id="deskSubjectLabel">ENGLISH 1 &amp; 2 • 9 APR 2027</div>
+        <div class="desk-days" id="deskBigDays">126 DAYS</div>
+        <div class="desk-subclock" id="deskSubClock">00h 00m 00s • Tonight left: 00h 00m</div>
+      </div>
+
+      <blockquote class="desk-quote" id="deskQuoteText">“Close every distraction and open your desk now.”</blockquote>
+
+      <div class="desk-sprint-bar">
+        <span style="font-size: 1.75rem; font-weight: 850;" id="deskSprintClock">25:00</span>
+        <button class="btn btn-primary" id="deskStartSprintBtn" type="button">Start Sprint</button>
+        <button class="btn btn-urgent" id="deskNewQuoteBtn" type="button">🔥 Next Push</button>
+      </div>
+    </div>
+
+    <div style="text-align: center; font-size: 0.78rem; color: var(--text-dim);">
+      Every focused block brings your 2027 HKDSE goal closer.
+    </div>
+  </aside>
+
+  <!-- iPhone / iPad Setup, Apple Calendar Sync & Cross-Device Backup Modal -->
+  <div class="modal-backdrop" id="iosModal">
+    <div class="modal-sheet">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <h2 style="font-size: 1.12rem; font-weight: 800;">📲 Use on iPhone &amp; iPad</h2>
+        <button class="btn btn-xs" id="closeIosModalBtn" type="button">✕ Close</button>
+      </div>
+
+      <div class="step-box">
+        <strong style="display: block; margin-bottom: 0.28rem; color: var(--primary);">1. Install as a Full-Screen Home Screen App</strong>
+        <span id="pwaInstalledStatus">
+          Open this app's link in <strong>Safari</strong> on your iPhone or iPad → tap the <strong>Share</strong> icon (square with arrow ↑) → tap <strong>Add to Home Screen</strong>. It launches full-screen with its custom <strong>DSE 2027</strong> icon and works offline!
+        </span>
+      </div>
+
+      <div class="step-box">
+        <strong style="display: block; margin-bottom: 0.35rem; color: var(--warning);">2. Sync Exam Dates &amp; Milestones to iCloud Calendar</strong>
+        <p style="margin-bottom: 0.6rem; color: var(--text-muted);">
+          Add all 6 HKDSE exam dates + the 4 bi-weekly revision milestones (with morning reminder alerts) straight into Apple Calendar across both your iPhone and iPad:
+        </p>
+        <button class="btn btn-primary" id="exportIcsBtn" type="button" style="width: 100%;">
+          📅 Add All Exams &amp; Milestones to Apple Calendar (.ics)
+        </button>
+      </div>
+
+      <div class="step-box">
+        <strong style="display: block; margin-bottom: 0.35rem; color: var(--success);">3. Transfer Streak, Quotes &amp; Readiness (iPhone ↔ iPad)</strong>
+        <p style="margin-bottom: 0.6rem; color: var(--text-muted);">
+          Copy or AirDrop your personal quotes, readiness sliders, and study streak from one device to the other:
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.55rem;">
+          <button class="btn" id="shareBackupBtn" type="button">📤 Share / Copy Backup</button>
+          <button class="btn" id="importBackupBtn" type="button">📥 Paste Backup</button>
+        </div>
+        <input class="input-field" id="backupCodeInput" type="text" placeholder="Paste backup code here to restore on iPad/iPhone..." />
+        <div id="backupStatusMsg" style="font-size: 0.76rem; color: var(--primary); margin-top: 0.35rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// 2027 HKDSE Countdown Matrix, Strategic Milestones & Daily Study Quotes
+
+window.HKDSE_DATA = {
+  matrixStartDate: "2026-10-12",
+
+  subjects: [
+    {
+      id: "eng-1-2",
+      name: "English 1 & 2",
+      fullName: "English Language (Papers 1 & 2: Reading & Writing)",
+      date: "2027-04-09",
+      displayDate: "9 Apr 2027 (Fri)",
+      shortDate: "9/4/2027",
+      examTime: "08:30",
+      category: "Core",
+      accent: "#38bdf8",
+      tip: "Drill Paper 1 summary cloze & tone inference under strict timing; refine Paper 2 genre register and paragraph topic sentences."
+    },
+    {
+      id: "eng-3",
+      name: "English 3",
+      fullName: "English Language (Paper 3: Listening & Integrated Skills)",
+      date: "2027-04-10",
+      displayDate: "10 Apr 2027 (Sat)",
+      shortDate: "10/4/2027",
+      examTime: "08:30",
+      category: "Core",
+      accent: "#60a5fa",
+      tip: "Practice extracting all content points from the Data File accurately; never neglect appropriateness, tone, and coherence marks."
+    },
+    {
+      id: "maths",
+      name: "Maths (Compulsory)",
+      fullName: "Mathematics Compulsory Part (Papers 1 & 2)",
+      date: "2027-04-12",
+      displayDate: "12 Apr 2027 (Mon)",
+      shortDate: "12/4/2027",
+      examTime: "08:30",
+      category: "Core",
+      accent: "#a78bfa",
+      tip: "Aim for near-zero careless errors in Section A1/A2; time Paper 2 MCQs at ~1.5 min per question with calculator programs ready."
+    },
+    {
+      id: "physics",
+      name: "Physics",
+      fullName: "Physics (Papers 1 & 2)",
+      date: "2027-04-21",
+      displayDate: "21 Apr 2027 (Wed)",
+      shortDate: "21/4/2027",
+      examTime: "08:30",
+      category: "Elective",
+      accent: "#fb923c",
+      tip: "Memorize exact marking-scheme phrasing for explanation questions (Newton's laws, EM induction, wave phenomena) and check units."
+    },
+    {
+      id: "economics",
+      name: "Economics",
+      fullName: "Economics (Papers 1 & 2)",
+      date: "2027-04-22",
+      displayDate: "22 Apr 2027 (Thu)",
+      shortDate: "22/4/2027",
+      examTime: "08:30",
+      category: "Elective",
+      accent: "#34d399",
+      tip: "Draw clean, fully labeled supply/demand & AD-AS diagrams; chain your causal logic step-by-step without skipping links."
+    },
+    {
+      id: "bafs",
+      name: "BAFS",
+      fullName: "Business, Accounting and Financial Studies (Papers 1 & 2)",
+      date: "2027-04-26",
+      displayDate: "26 Apr 2027 (Mon)",
+      shortDate: "26/4/2027",
+      examTime: "08:30",
+      category: "Elective",
+      accent: "#f472b6",
+      tip: "Keep financial statement formats and ratio formulas razor-sharp; apply case specifics instead of reciting generic textbook points."
+    }
+  ],
+
+  milestoneDates: [
+    { date: "2026-10-12", label: "12 Oct 2026", keyId: null },
+    { date: "2026-10-15", label: "15 Oct 2026", keyId: null },
+    { date: "2026-11-01", label: "1 Nov 2026", keyId: null },
+    { date: "2026-11-15", label: "15 Nov 2026", keyId: null },
+    { date: "2026-12-01", label: "1 Dec 2026", keyId: null },
+    { date: "2026-12-15", label: "15 Dec 2026", keyId: "m-dec15" },
+    { date: "2027-01-01", label: "1 Jan 2027", keyId: null },
+    { date: "2027-01-15", label: "15 Jan 2027", keyId: "m-jan15" },
+    { date: "2027-02-01", label: "1 Feb 2027", keyId: null },
+    { date: "2027-02-15", label: "15 Feb 2027", keyId: null },
+    { date: "2027-03-01", label: "1 Mar 2027", keyId: null },
+    { date: "2027-03-15", label: "15 Mar 2027", keyId: "m-mar15" },
+    { date: "2027-04-01", label: "1 Apr 2027", keyId: null },
+    { date: "2027-04-15", label: "15 Apr 2027", keyId: "m-apr15" },
+    { date: "2027-05-01", label: "1 May 2027", keyId: null }
+  ],
+
+  keyMilestones: [
+    {
+      id: "m-dec15",
+      date: "2026-12-15",
+      shortLabel: "15/12 (Mid-December)",
+      badge: "115 Days to Eng 1 & 2",
+      title: "First-Round Syllabus Review Kickoff",
+      description: "Exactly 115 days left before English Paper 1 & 2; this marks the typical kickoff for completing first-round syllabus reviews."
+    },
+    {
+      id: "m-jan15",
+      date: "2027-01-15",
+      shortLabel: "15/1 (Mid-January)",
+      badge: "< 85 Days to Core Papers",
+      title: "Full Mock Exam Drills Begin",
+      description: "All core papers fall below the 85-day mark, signaling the start of full mock exam drills."
+    },
+    {
+      id: "m-mar15",
+      date: "2027-03-15",
+      shortLabel: "15/3 (Mid-March)",
+      badge: "25 Days to First Paper",
+      title: "Past-Paper Timing & Error-Book Sprint",
+      description: "Only 25 days remain before your first paper; time shifts exclusively to past-paper timing and error-book revision."
+    },
+    {
+      id: "m-apr15",
+      date: "2027-04-15",
+      shortLabel: "15/4 (Mid-April)",
+      badge: "Electives Final Stretch",
+      title: "Core Complete — Electives Final Push",
+      description: "Core papers are complete; you will have 6 days left for Physics, 7 days for Economics, and 11 days for BAFS."
+    }
+  ],
+
+  quotes: [
+    // WAKE-UP / URGENCY ("wake-up")
+    {
+      text: "Divide your remaining days by 6 papers. That is how little time each subject actually gets. Close every distraction and open your desk now.",
+      author: "HKDSE Reality Check",
+      tone: "wake-up",
+      action: "Pick your weakest topic and solve 5 past-paper questions right now."
+    },
+    {
+      text: "Right now, someone competing for the exact same JUPAS offer is finishing one more past paper while you negotiate with yourself.",
+      author: "Exam Room Truth",
+      tone: "wake-up",
+      action: "Put your phone across the room and start a 25-minute sprint."
+    },
+    {
+      text: "You will either experience the discomfort of discipline tonight, or the heaviness of regret on HKDSE Results Release Day in July.",
+      author: "Jim Rohn (Adapted)",
+      tone: "wake-up",
+      action: "Do 30 minutes of focused work before checking any notifications."
+    },
+    {
+      text: "Waiting until you 'feel motivated' is a trap. Action comes first; focus follows five minutes after you pick up the pen.",
+      author: "Study Discipline",
+      tone: "wake-up",
+      action: "Commit to just 5 minutes on 1 question—momentum will carry the rest."
+    },
+    {
+      text: "April 9, 2027 will arrive at 8:30 AM whether you prepared today or wasted it. The clock never pauses for excuses.",
+      author: "Countdown Reminder",
+      tone: "wake-up",
+      action: "Write down 3 concrete tasks you must finish before sleeping tonight."
+    },
+    {
+      text: "Scrolling for 'ten more minutes' steals an entire evening one swipe at a time. Reclaim this hour—your future self is begging you.",
+      author: "Anti-Procrastination Push",
+      tone: "wake-up",
+      action: "Start the focus timer immediately and clear your desk."
+    },
+    {
+      text: "Don't mistake re-reading neat notes for studying. If your brain isn't straining to recall and apply, marks aren't moving.",
+      author: "Cognitive Science Principle",
+      tone: "wake-up",
+      action: "Close your notes and test yourself from a blank page or past paper."
+    },
+    {
+      text: "A dream grade written on a sticky note means nothing without ugly, quiet, unglamorous hours of practice behind closed doors.",
+      author: "Daily Grind",
+      tone: "wake-up",
+      action: "Complete one timed section under real exam conditions."
+    },
+    {
+      text: "Every careless mistake you shrug off in December becomes a lost level boundary in April. Hunt down your errors ruthlessly today.",
+      author: "Marker's Perspective",
+      tone: "wake-up",
+      action: "Log your last 3 wrong questions into your error book and redo them."
+    },
+    {
+      text: "Comfort today buys anxiety in March. Effort today buys calm confidence when the invigilator says 'You may start now.'",
+      author: "HKDSE Mindset",
+      tone: "wake-up",
+      action: "Tackle the subject you've been avoiding all week."
+    },
+    {
+      text: "Someday is not a date on the HKDSE timetable. Your dates are April 9, 10, 12, 21, 22, and 26. Make today count.",
+      author: "Timetable Reality",
+      tone: "wake-up",
+      action: "Check your subject readiness bars and raise one by 2% today."
+    },
+    {
+      text: "You don't rise to the occasion on exam morning—you sink to the level of the timed drills you forced yourself to do on ordinary evenings.",
+      author: "Archilochus (Adapted)",
+      tone: "wake-up",
+      action: "Set a strict timer and finish a past-paper section without peeking at answers."
+    },
+    {
+      text: "Stop planning the 'perfect study schedule' from next Monday. Study imperfectly for the next forty-five minutes right now.",
+      author: "Execution Over Perfection",
+      tone: "wake-up",
+      action: "Launch a 45-minute study block immediately."
+    },
+    {
+      text: "One focused evening won't guarantee a 5**, and one wasted evening won't ruin everything—until wasted evenings become your habit. Break the chain tonight.",
+      author: "James Clear (Inspired)",
+      tone: "wake-up",
+      action: "Protect tonight's streak—log at least one complete study session."
+    },
+    {
+      text: "Tired of worrying about your DSE score? Convert anxious thoughts into ink on scratch paper. Studying is the sharpest cure for exam dread.",
+      author: "Focus Principle",
+      tone: "wake-up",
+      action: "Do 15 Maths or Physics MCQs right now to quiet the noise."
+    },
+    {
+      text: "The syllabus is finite. Every single concept you master tonight permanently shrinks the mountain left between you and April.",
+      author: "Countdown Logic",
+      tone: "wake-up",
+      action: "Cross off one syllabus sub-topic completely before bed."
+    },
+    {
+      text: "Nobody asks how tired you felt on a Friday evening in December—your certificate only records what you proved in April.",
+      author: "Tough Love",
+      tone: "wake-up",
+      action: "Put in one solid hour before taking your evening break."
+    },
+    {
+      text: "If you keep skipping the hard structured questions during practice, you are training yourself to leave them blank in the exam hall.",
+      author: "Exam Craft",
+      tone: "wake-up",
+      action: "Attempt one challenging long question from start to finish."
+    },
+    {
+      text: "Your future university self is watching this exact moment, hoping you don't close the book early tonight.",
+      author: "Future Self",
+      tone: "wake-up",
+      action: "Stay at your desk for 25 more focused minutes."
+    },
+    {
+      text: "Respect the countdown. Every tick down on that clock is either leverage in your favor or pressure against your back—you choose which.",
+      author: "DSE Command Center",
+      tone: "wake-up",
+      action: "Start the Pomodoro timer and earn today's study streak."
+    },
+
+    // STEADY GRIT & ENCOURAGEMENT ("grit")
+    {
+      text: "You don't need to conquer six subjects tonight. You just need to walk away from your desk knowing a little more than you knew at breakfast.",
+      author: "Steady Grit",
+      tone: "grit",
+      action: "Master just 3 key concepts or marking points before wrapping up."
+    },
+    {
+      text: "Consistency beats heroic all-nighters every single time. Two to three genuinely focused hours every day compounds into unstoppable readiness.",
+      author: "Compound Progress",
+      tone: "grit",
+      action: "Keep your daily study streak alive with a calm, focused session."
+    },
+    {
+      text: "Feeling stuck on a Physics or Economics question doesn't mean you're failing—that friction is literally the feeling of your brain building new pathways.",
+      author: "Growth Mindset",
+      tone: "grit",
+      action: "Wrestle with a tough problem for 5 full minutes before checking the marking scheme."
+    },
+    {
+      text: "Even on low-energy days, showing up for one honest 25-minute block keeps your identity as someone who doesn't quit.",
+      author: "Non-Zero Day Rule",
+      tone: "grit",
+      action: "Make today a non-zero day: complete one 25-minute session."
+    },
+    {
+      text: "Mock scores are diagnostic X-rays, not final verdicts. Every weakness you uncover now is free marks rescued before April.",
+      author: "Resilient Revision",
+      tone: "grit",
+      action: "Thank your mistakes—pick one weak area and patch it calmly."
+    },
+    {
+      text: "It always seems overwhelming until you break it into chapters, break chapters into past papers, and start question one.",
+      author: "Nelson Mandela (Adapted)",
+      tone: "grit",
+      action: "Ignore the whole syllabus for an hour—just finish the page in front of you."
+    },
+    {
+      text: "Quiet, steady work when nobody is watching builds the deepest confidence. Trust the hours you are putting in.",
+      author: "Quiet Strength",
+      tone: "grit",
+      action: "Take three deep breaths, clear your tab clutter, and begin."
+    },
+    {
+      text: "Compare yourself only to who you were two weeks ago. If your error book is thicker and your timing is tighter, you are winning.",
+      author: "Personal Benchmark",
+      tone: "grit",
+      action: "Re-attempt a question you got wrong last month and see your growth."
+    },
+    {
+      text: "Success is the sum of small efforts, repeated day in and day out—especially on ordinary afternoons when nobody applauds.",
+      author: "Robert Collier",
+      tone: "grit",
+      action: "Stack one more brick of focused study onto your foundation today."
+    },
+    {
+      text: "Rest without guilt after you work without distraction. Earn your rest cleanly so both your study and your sleep actually count.",
+      author: "Sustainable Excellence",
+      tone: "grit",
+      action: "Work at 100% focus for 50 minutes, then take a real screen-free break."
+    },
+    {
+      text: "The river cuts through rock not because of its power, but because of its persistence. Keep showing up to the desk.",
+      author: "James N. Watkins",
+      tone: "grit",
+      action: "Open your revision folder and continue right where you left off."
+    },
+    {
+      text: "Four months of wholehearted focus can open doors you will walk through for the next forty years. Hold the line.",
+      author: "Long Horizon",
+      tone: "grit",
+      action: "Remind yourself why you want this, then start a study block."
+    },
+    {
+      text: "When anxiety whispers 'What if it's too late?', answer with action: there is still massive room for score jumps between December and April.",
+      author: "DSE Mentor",
+      tone: "grit",
+      action: "Focus on high-yield core topics with guaranteed exam weight."
+    },
+    {
+      text: "Discipline is choosing between what you want right now and what you want most.",
+      author: "Abraham Lincoln (Attributed)",
+      tone: "grit",
+      action: "Choose what you want most—give your next 30 minutes to study."
+    },
+
+    // HKDSE EXAM STRATEGY ("strategy")
+    {
+      text: "In HKDSE Physics & Economics, understanding the idea gets you half the marks; writing the exact marking-scheme keywords gets you all of them.",
+      author: "HKEAA Marking Insight",
+      tone: "strategy",
+      action: "Highlight exact underlined keywords in 5 official marking scheme answers."
+    },
+    {
+      text: "Your Error Book is worth ten textbooks in March. Never just copy the right answer—write down the exact trap that fooled you.",
+      author: "5** Revision System",
+      tone: "strategy",
+      action: "Review 5 entries in your error book before starting new questions."
+    },
+    {
+      text: "English Paper 1 & 2 open the battle on 9 April. Building reading speed and vocabulary precision takes daily reps, not last-week cramming.",
+      author: "Core Subject Strategy",
+      tone: "strategy",
+      action: "Spend 25 minutes today on timed English reading or writing structure."
+    },
+    {
+      text: "Notice the 9-day gap between Maths (12 Apr) and Physics (21 Apr)—only students who finished elective notes BEFORE March can use that gap to peak.",
+      author: "Timetable Tactics",
+      tone: "strategy",
+      action: "Invest time in Physics, Economics, or BAFS today so April isn't a scramble."
+    },
+    {
+      text: "In BAFS and Maths, accuracy under speed is a trained reflex. Always practice with the exact calculator and watch you will bring to the hall.",
+      author: "Exam Hall Readiness",
+      tone: "strategy",
+      action: "Drill one accounting statement or Maths Section A2 set against the clock."
+    },
+    {
+      text: "Physics (21 Apr) and Economics (22 Apr) sit back-to-back! You won't have time to re-learn Economics on April 21 evening—build deep fluency now.",
+      author: "Back-to-Back Alert",
+      tone: "strategy",
+      action: "Prepare concise 1-page summary sheets for Economics so April 21 stays stress-free."
+    },
+    {
+      text: "Active recall rule: read a section, shut the book, and explain the mechanism aloud or on blank paper. Any gap where you hesitate is what to revise.",
+      author: "Feynman Technique",
+      tone: "strategy",
+      action: "Explain one Physics law or Economics market shift on blank paper from memory."
+    },
+    {
+      text: "English Paper 3 (10 Apr) rewards ruthless time management: annotate the Data File cleanly so every required content point hits the page.",
+      author: "Integrated Skills Tip",
+      tone: "strategy",
+      action: "Practice mapping content points + tone checklist from one Part B task."
+    },
+    {
+      text: "Past papers by topic build mastery; past papers by full year build stamina. Transition from by-topic before 15 Jan to full timed mocks after 15 Jan.",
+      author: "Milestone Roadmap",
+      tone: "strategy",
+      action: "Check the 15 Jan (<85 days) milestone and align this week's revision plan."
+    },
+    {
+      text: "Never spend 45 minutes perfecting pretty highlighter headings. Spend 45 minutes bleeding red pen over timed answers against the HKEAA scheme.",
+      author: "High-Yield Revision",
+      tone: "strategy",
+      action: "Grade your practice strictly—if a keyword is missing, deduct the mark."
+    }
+  ]
+};
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const DATA = window.HKDSE_DATA;
+  const STORAGE_KEY = "hkdse_2027_command_v1";
+
+  function loadState() {
+    const fallback = {
+      theme: "dark",
+      selectedSubjectId: "auto",
+      savedQuotes: [],
+      customQuotes: [],
+      readiness: {
+        "eng-1-2": 35,
+        "eng-3": 35,
+        maths: 40,
+        physics: 30,
+        economics: 30,
+        bafs: 28
+      },
+      subjectMinutes: {},
+      dailyMinutes: {},
+      todos: [
+        { id: "t1", text: "Complete 1 timed past-paper section without checking notes", done: false },
+        { id: "t2", text: "Log 3 mistakes into Error Book with HKEAA keywords", done: false },
+        { id: "t3", text: "25m English reading/vocab or Core Maths drill", done: false }
+      ]
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, fallback, parsed, {
+        readiness: Object.assign({}, fallback.readiness, parsed.readiness || {})
+      });
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  // Register Offline Service Worker when served over HTTPS or localhost
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  // Screen Wake Lock for iPad / iPhone Desk Stand & Active Focus Sprints
+  let wakeLockSentinel = null;
+  let deskModeOpen = false;
+
+  async function syncWakeLock() {
+    const shouldHold = deskModeOpen || timerRunning;
+    if (!("wakeLock" in navigator)) return;
+    try {
+      if (shouldHold && !wakeLockSentinel) {
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockSentinel.addEventListener("release", () => {
+          wakeLockSentinel = null;
+        });
+      } else if (!shouldHold && wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+      }
+    } catch (_) {
+      // Battery saver or background tab may decline wake lock gracefully
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      syncWakeLock();
+    }
+  });
+
+  // Hong Kong Time (UTC+8) Helpers
+  function getHKNowParts(nowMs) {
+    const hkMs = nowMs + 8 * 3600 * 1000;
+    const d = new Date(hkMs);
+    const year = d.getUTCFullYear();
+    const month = d.getUTCMonth() + 1;
+    const day = d.getUTCDate();
+    const hours = d.getUTCHours();
+    const minutes = d.getUTCMinutes();
+    const seconds = d.getUTCSeconds();
+    const ymd =
+      String(year) +
+      "-" +
+      String(month).padStart(2, "0") +
+      "-" +
+      String(day).padStart(2, "0");
+    return { year, month, day, hours, minutes, seconds, ymd };
+  }
+
+  function parseYMDToUTC(ymd) {
+    const parts = ymd.split("-").map(Number);
+    return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function calendarDaysBetween(fromYMD, toYMD) {
+    const diffMs = parseYMDToUTC(toYMD) - parseYMDToUTC(fromYMD);
+    return Math.round(diffMs / 86400000);
+  }
+
+  function formatPrettyDate(ymd) {
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const parts = ymd.split("-").map(Number);
+    return parts[2] + " " + months[parts[1] - 1] + " " + parts[0];
+  }
+
+  // Simulation state
+  let simulatedYMD = null;
+
+  function getActiveClock() {
+    const realNowMs = Date.now();
+    const hkReal = getHKNowParts(realNowMs);
+    if (!simulatedYMD) {
+      return { isSimulated: false, nowMs: realNowMs, hk: hkReal };
+    }
+    const pad = (n) => String(n).padStart(2, "0");
+    const iso =
+      simulatedYMD +
+      "T" +
+      pad(hkReal.hours) +
+      ":" +
+      pad(hkReal.minutes) +
+      ":" +
+      pad(hkReal.seconds) +
+      "+08:00";
+    const simMs = new Date(iso).getTime();
+    return { isSimulated: true, nowMs: simMs, hk: getHKNowParts(simMs) };
+  }
+
+  // Theme setup (updates iOS Safari status bar color too)
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    const metaTheme = document.getElementById("metaThemeColor");
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#080d1a" : "#f1f5f9");
+  }
+
+  // iPhone / Compact Bottom Navigation
+  function setMobileTab(tabName) {
+    document.body.setAttribute("data-mobile-tab", tabName);
+    document.querySelectorAll("#iosBottomNav .ios-tab-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-mob-tab") === tabName);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initMobileNav() {
+    document.querySelectorAll("#iosBottomNav .ios-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setMobileTab(btn.getAttribute("data-mob-tab")));
+    });
+  }
+
+  // Determine target subject for Hero Countdown
+  function getActiveSubject(currentYMD) {
+    if (state.selectedSubjectId && state.selectedSubjectId !== "auto") {
+      const found = DATA.subjects.find((s) => s.id === state.selectedSubjectId);
+      if (found) return { subject: found, isAuto: false };
+    }
+    const upcoming = DATA.subjects.find((s) => calendarDaysBetween(currentYMD, s.date) >= 0);
+    return {
+      subject: upcoming || DATA.subjects[DATA.subjects.length - 1],
+      isAuto: true
+    };
+  }
+
+  function renderHeroSubjectPills() {
+    const wrap = document.getElementById("heroSubjectPills");
+    const items = [{ id: "auto", label: "⚡ Next Exam (Auto)" }].concat(
+      DATA.subjects.map((s) => ({ id: s.id, label: s.name }))
+    );
+    wrap.innerHTML = items
+      .map((item) => {
+        const active = (state.selectedSubjectId || "auto") === item.id ? "active" : "";
+        return `<button class="pill ${active}" data-subj-id="${item.id}" type="button">${item.label}</button>`;
+      })
+      .join("");
+
+    wrap.querySelectorAll("button[data-subj-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedSubjectId = btn.getAttribute("data-subj-id");
+        saveState();
+        renderHeroSubjectPills();
+        updateAllLiveViews();
+      });
+    });
+  }
+
+  function updatePhaseBanner(currentYMD) {
+    const titleEl = document.getElementById("phaseTitle");
+    const descEl = document.getElementById("phaseDesc");
+    const chipEl = document.getElementById("phaseChip");
+
+    const dDec15 = calendarDaysBetween(currentYMD, "2026-12-15");
+    const dJan15 = calendarDaysBetween(currentYMD, "2027-01-15");
+    const dMar15 = calendarDaysBetween(currentYMD, "2027-03-15");
+    const dApr09 = calendarDaysBetween(currentYMD, "2027-04-09");
+    const dApr15 = calendarDaysBetween(currentYMD, "2027-04-15");
+    const dApr26 = calendarDaysBetween(currentYMD, "2027-04-26");
+
+    if (dDec15 > 0) {
+      titleEl.textContent = "📍 Current Phase: Pre-15/12 Foundation Consolidation";
+      descEl.textContent =
+        "Wrap up unfinished textbook chapters now — on 15 Dec (115 days to Eng 1 & 2), full first-round syllabus reviews kick off.";
+      chipEl.textContent = dDec15 + (dDec15 === 1 ? " day to 15/12" : " days to 15/12");
+    } else if (dJan15 > 0) {
+      titleEl.textContent = "📍 Current Phase: First-Round Syllabus Review (15/12 → 15/1)";
+      descEl.textContent =
+        "Close concept gaps across all 6 subjects before core papers drop below the 85-day mark on 15 January.";
+      chipEl.textContent = dJan15 + (dJan15 === 1 ? " day to 15/1" : " days to 15/1");
+    } else if (dMar15 > 0) {
+      titleEl.textContent = "📍 Current Phase: Full Mock Exam Drills (< 85 Days to Core)";
+      descEl.textContent =
+        "Core papers are under 85 days! Prioritize full-length timed past papers, marking-scheme phrasing, and stamina.";
+      chipEl.textContent = dMar15 + (dMar15 === 1 ? " day to 15/3" : " days to 15/3");
+    } else if (dApr09 >= 0) {
+      titleEl.textContent = "🚨 Final 25-Day Sprint: Timed Past Papers & Error-Book Only";
+      descEl.textContent =
+        "Shift 100% to strict past-paper timing, calculator speed, and high-frequency traps in your Error Book.";
+      chipEl.textContent = dApr09 === 0 ? "EXAM DAY!" : dApr09 + " days to Paper 1!";
+    } else if (dApr26 >= 0) {
+      titleEl.textContent = "⚡ Core Papers Complete — Electives Final Stretch";
+      descEl.textContent =
+        "Stay locked in for Physics (21/4), Economics (22/4), and BAFS (26/4). Protect sleep and review summary sheets.";
+      chipEl.textContent =
+        dApr15 > 0 ? dApr15 + "d to 15/4" : dApr26 + "d to Final Paper";
+    } else {
+      titleEl.textContent = "🎓 2027 HKDSE Complete — Well Fought!";
+      descEl.textContent = "All six papers are behind you. Take a well-deserved rest!";
+      chipEl.textContent = "Completed";
+    }
+  }
+
+  // Quote Engine
+  let currentToneFilter = "all";
+  let currentQuoteObj = null;
+
+  function getAllQuotesPool() {
+    const customMapped = (state.customQuotes || []).map((text, idx) => ({
+      id: "custom-" + idx,
+      text: text,
+      author: "My Personal Why",
+      tone: "wake-up",
+      action: "Remember why you wrote this — start a 25-minute focused session right now.",
+      isCustom: true
+    }));
+    const builtIn = DATA.quotes.map((q, idx) => Object.assign({ id: "q-" + idx }, q));
+    return customMapped.concat(builtIn);
+  }
+
+  function getFilteredQuotes() {
+    const all = getAllQuotesPool();
+    if (currentToneFilter === "saved") {
+      const savedSet = new Set(state.savedQuotes || []);
+      const list = all.filter((q) => savedSet.has(q.text) || q.isCustom);
+      return list.length > 0 ? list : all;
+    }
+    if (currentToneFilter === "all") return all;
+    return all.filter((q) => q.tone === currentToneFilter);
+  }
+
+  function pickDailyQuote(ymd) {
+    const pool = getFilteredQuotes();
+    let hash = 0;
+    for (let i = 0; i < ymd.length; i++) {
+      hash = (hash * 31 + ymd.charCodeAt(i)) >>> 0;
+    }
+    return pool[hash % pool.length];
+  }
+
+  function displayQuote(quote, labelText) {
+    currentQuoteObj = quote;
+    const formatted = "“" + quote.text + "”";
+    document.getElementById("quoteText").textContent = formatted;
+    document.getElementById("quoteAuthor").textContent = "— " + quote.author;
+    document.getElementById("quoteAction").textContent = quote.action;
+    document.getElementById("deskQuoteText").textContent = formatted;
+    if (labelText) {
+      document.getElementById("quoteModeLabel").textContent = labelText;
+    }
+    updateSaveQuoteButton();
+  }
+
+  function shuffleUrgentQuote() {
+    const pool = getFilteredQuotes();
+    if (pool.length === 0) return;
+    let candidates = pool.filter((q) => !currentQuoteObj || q.text !== currentQuoteObj.text);
+    if (candidates.length === 0) candidates = pool;
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    displayQuote(chosen, "🚨 Anti-Procrastination Push — Read & Act Now");
+  }
+
+  function updateSaveQuoteButton() {
+    const btn = document.getElementById("saveQuoteBtn");
+    if (!currentQuoteObj) return;
+    const isSaved = (state.savedQuotes || []).includes(currentQuoteObj.text);
+    btn.textContent = isSaved ? "★ Saved" : "☆ Save";
+  }
+
+  function initQuoteControls() {
+    const clock = getActiveClock();
+    displayQuote(
+      pickDailyQuote(clock.hk.ymd),
+      "⚡ Quote of the Day • " + formatPrettyDate(clock.hk.ymd)
+    );
+
+    document.querySelectorAll("#quoteToneTabs .tone-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#quoteToneTabs .tone-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentToneFilter = btn.getAttribute("data-tone");
+        const pool = getFilteredQuotes();
+        const next = pool[Math.floor(Math.random() * pool.length)];
+        const labelMap = {
+          all: "⚡ Daily Study Push",
+          "wake-up": "🔥 Tough-Love Wake-Up Call",
+          grit: "💪 Steady Grit & Resilience",
+          strategy: "🎯 HKDSE Tactical Insight",
+          saved: "★ Your Saved & Personal Quotes"
+        };
+        displayQuote(next, labelMap[currentToneFilter]);
+      });
+    });
+
+    document.getElementById("urgeMeBtn").addEventListener("click", shuffleUrgentQuote);
+    document.getElementById("deskNewQuoteBtn").addEventListener("click", shuffleUrgentQuote);
+
+    document.getElementById("saveQuoteBtn").addEventListener("click", () => {
+      if (!currentQuoteObj) return;
+      const txt = currentQuoteObj.text;
+      const idx = state.savedQuotes.indexOf(txt);
+      if (idx >= 0) {
+        state.savedQuotes.splice(idx, 1);
+      } else {
+        state.savedQuotes.push(txt);
+      }
+      saveState();
+      updateSaveQuoteButton();
+    });
+
+    const drawer = document.getElementById("customQuoteDrawer");
+    document.getElementById("toggleCustomQuoteBtn").addEventListener("click", () => {
+      drawer.classList.toggle("open");
+      if (drawer.classList.contains("open")) {
+        document.getElementById("customQuoteInput").focus();
+      }
+    });
+
+    document.getElementById("addCustomQuoteBtn").addEventListener("click", () => {
+      const input = document.getElementById("customQuoteInput");
+      const val = input.value.trim();
+      if (!val) return;
+      state.customQuotes.unshift(val);
+      if (!state.savedQuotes.includes(val)) {
+        state.savedQuotes.push(val);
+      }
+      saveState();
+      input.value = "";
+      drawer.classList.remove("open");
+      displayQuote(
+        {
+          text: val,
+          author: "My Personal Why",
+          tone: "wake-up",
+          action: "Turn your personal goal into 25 minutes of focused study right now."
+        },
+        "🌟 Your Personal Reminder"
+      );
+    });
+
+    document.getElementById("TodayQuoteResetBtn").addEventListener("click", () => {
+      const activeClock = getActiveClock();
+      currentToneFilter = "all";
+      document.querySelectorAll("#quoteToneTabs .tone-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tone") === "all");
+      });
+      displayQuote(
+        pickDailyQuote(activeClock.hk.ymd),
+        "⚡ Quote of the Day • " + formatPrettyDate(activeClock.hk.ymd)
+      );
+      drawer.classList.remove("open");
+    });
+
+    document.getElementById("startFromQuoteBtn").addEventListener("click", () => {
+      setTimerPreset(25);
+      if (!timerRunning) toggleTimer();
+      if (window.innerWidth < 768) {
+        setMobileTab("sprint");
+      } else {
+        document.getElementById("studyToolsSection").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
+
+  // Render 6 Subject Cards
+  function renderSubjectsGrid(currentYMD) {
+    const grid = document.getElementById("subjectsGrid");
+    grid.innerHTML = DATA.subjects
+      .map((s) => {
+        const daysLeft = calendarDaysBetween(currentYMD, s.date);
+        const totalSpan = Math.max(1, calendarDaysBetween(DATA.matrixStartDate, s.date));
+        const elapsed = Math.min(totalSpan, Math.max(0, calendarDaysBetween(DATA.matrixStartDate, currentYMD)));
+        const timePct = Math.round((elapsed / totalSpan) * 100);
+        const readiness = state.readiness[s.id] || 0;
+
+        let statusHtml = "";
+        let cardClass = "subject-card";
+        if (daysLeft < 0) {
+          cardClass += " finished";
+          statusHtml = `<div class="subj-days-num" style="color: var(--success); font-size: 1.15rem;">✓ Finished</div>
+                        <div class="subj-days-unit">Completed</div>`;
+        } else if (daysLeft === 0) {
+          statusHtml = `<div class="subj-days-num" style="color: var(--urgent); font-size: 1.25rem;">TODAY!</div>
+                        <div class="subj-days-unit">08:30 AM</div>`;
+        } else {
+          const numColor = daysLeft <= 30 ? "var(--urgent)" : daysLeft <= 85 ? "var(--warning)" : s.accent;
+          statusHtml = `<div class="subj-days-num tabular" style="color: ${numColor};">${daysLeft}</div>
+                        <div class="subj-days-unit">days left</div>`;
+        }
+
+        const catBg = s.category === "Core" ? "rgba(56, 189, 248, 0.14)" : "rgba(167, 139, 250, 0.14)";
+        const catColor = s.category === "Core" ? "var(--primary)" : "var(--accent-purple)";
+
+        return `
+          <article class="${cardClass}" data-focus-subj="${s.id}" style="border-top: 3px solid ${s.accent};">
+            <div>
+              <div class="subj-top">
+                <div>
+                  <span class="subj-tag" style="background: ${catBg}; color: ${catColor};">${s.category}</span>
+                  <div class="subj-name">${s.name}</div>
+                  <div class="subj-date">${s.displayDate}</div>
+                </div>
+                <div class="subj-days-box">${statusHtml}</div>
+              </div>
+              <div class="progress-track" title="${timePct}% elapsed since 12 Oct 2026">
+                <div class="progress-fill" style="width: ${timePct}%; background: ${s.accent};"></div>
+              </div>
+            </div>
+
+            <p class="subj-tip">${s.tip}</p>
+
+            <div class="subj-readiness" onclick="event.stopPropagation()">
+              <div class="subj-readiness-row tabular">
+                <span>Syllabus &amp; Past-Paper Readiness</span>
+                <strong id="readyVal-${s.id}" style="color: var(--text);">${readiness}%</strong>
+              </div>
+              <input type="range" min="0" max="100" step="5" value="${readiness}" data-ready-subj="${s.id}" />
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("article[data-focus-subj]").forEach((card) => {
+      card.addEventListener("click", () => {
+        state.selectedSubjectId = card.getAttribute("data-focus-subj");
+        saveState();
+        renderHeroSubjectPills();
+        updateLiveHero();
+        if (window.innerWidth < 768) {
+          setMobileTab("today");
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+
+    grid.querySelectorAll("input[data-ready-subj]").forEach((slider) => {
+      slider.addEventListener("input", (e) => {
+        const id = e.target.getAttribute("data-ready-subj");
+        const val = Number(e.target.value);
+        state.readiness[id] = val;
+        const label = document.getElementById("readyVal-" + id);
+        if (label) label.textContent = val + "%";
+        saveState();
+      });
+    });
+  }
+
+  function renderKeyMilestones(currentYMD) {
+    const wrap = document.getElementById("keyMilestonesGrid");
+    let highlightedNext = false;
+
+    wrap.innerHTML = DATA.keyMilestones
+      .map((m) => {
+        const diff = calendarDaysBetween(currentYMD, m.date);
+        let cls = "ms-card";
+        let statusBadge = "";
+        if (diff < 0) {
+          cls += " passed";
+          statusBadge = "✓ Passed";
+        } else if (!highlightedNext) {
+          highlightedNext = true;
+          cls += " next-up";
+          statusBadge = diff === 0 ? "📍 Today!" : "⏳ In " + diff + "d";
+        } else {
+          statusBadge = "In " + diff + "d";
+        }
+
+        return `
+          <div class="${cls}">
+            <div class="ms-top tabular">
+              <span>${m.shortLabel}</span>
+              <span>${statusBadge}</span>
+            </div>
+            <div class="ms-title">${m.title}</div>
+            <p class="ms-desc">${m.description}</p>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderCountdownMatrix(currentYMD) {
+    const head = document.getElementById("matrixHead");
+    const body = document.getElementById("matrixBody");
+
+    head.innerHTML = `
+      <tr>
+        <th>Milestone Date</th>
+        ${DATA.subjects.map((s) => `<th>${s.name}<small>(${s.shortDate})</small></th>`).join("")}
+      </tr>
+    `;
+
+    const rows = [];
+    const exactMatch = DATA.milestoneDates.some((m) => m.date === currentYMD);
+    let todayInserted = false;
+
+    function buildCells(rowYMD) {
+      return DATA.subjects
+        .map((s) => {
+          const d = calendarDaysBetween(rowYMD, s.date);
+          if (d < 0) return `<td class="cell-finished">— (Finished)</td>`;
+          if (d === 0) return `<td class="cell-urgent">Exam Day!</td>`;
+          if (d <= 25) return `<td class="cell-urgent">${d} days</td>`;
+          return `<td>${d} days</td>`;
+        })
+        .join("");
+    }
+
+    DATA.milestoneDates.forEach((m) => {
+      if (!exactMatch && !todayInserted && currentYMD < m.date && currentYMD >= DATA.matrixStartDate) {
+        todayInserted = true;
+        rows.push(`
+          <tr class="row-today">
+            <td>📍 ${formatPrettyDate(currentYMD)} <span class="row-tag tag-today">TODAY</span></td>
+            ${buildCells(currentYMD)}
+          </tr>
+        `);
+      }
+
+      const isToday = m.date === currentYMD;
+      const isPast = m.date < currentYMD;
+      let trClass = "";
+      let tag = "";
+
+      if (isToday) {
+        trClass = "row-today";
+        tag = `<span class="row-tag tag-today">TODAY</span>`;
+      } else if (isPast) {
+        trClass = "row-past";
+        tag = `<span class="row-tag tag-past">Elapsed</span>`;
+      } else if (m.keyId) {
+        trClass = "row-key";
+        tag = `<span class="row-tag tag-key">Key</span>`;
+      }
+
+      rows.push(`
+        <tr class="${trClass}">
+          <td>${m.label} ${tag}</td>
+          ${buildCells(m.date)}
+        </tr>
+      `);
+    });
+
+    body.innerHTML = rows.join("");
+  }
+
+  // Live Hero & Desk Stand Clock Ticking Update
+  function updateLiveHero() {
+    const clock = getActiveClock();
+    const hk = clock.hk;
+    const pad = (n) => String(n).padStart(2, "0");
+
+    document.getElementById("liveNowDisplay").textContent =
+      (clock.isSimulated ? "Preview HKT: " : "HKT: ") +
+      formatPrettyDate(hk.ymd) +
+      " • " +
+      pad(hk.hours) +
+      ":" +
+      pad(hk.minutes) +
+      ":" +
+      pad(hk.seconds);
+
+    const { subject, isAuto } = getActiveSubject(hk.ymd);
+    const calDays = calendarDaysBetween(hk.ymd, subject.date);
+
+    document.getElementById("heroEyebrow").textContent = isAuto
+      ? "NEXT UPCOMING HKDSE PAPER"
+      : "FOCUSED SUBJECT COUNTDOWN";
+    document.getElementById("heroSubjectTitle").textContent = subject.name;
+    document.getElementById("heroExamDate").textContent =
+      subject.displayDate + " • " + subject.examTime + " AM HKT";
+
+    const examBellMs = new Date(subject.date + "T" + subject.examTime + ":00+08:00").getTime();
+    const diffMs = examBellMs - clock.nowMs;
+
+    let hrs = 0, mins = 0, secs = 0;
+    if (diffMs <= 0 && calDays < 0) {
+      document.getElementById("cdCalendarDays").textContent = "DONE";
+      document.getElementById("cdHours").textContent = "00";
+      document.getElementById("cdMinutes").textContent = "00";
+      document.getElementById("cdSeconds").textContent = "00";
+    } else if (diffMs <= 0) {
+      document.getElementById("cdCalendarDays").textContent = "0";
+      document.getElementById("cdHours").textContent = "00";
+      document.getElementById("cdMinutes").textContent = "00";
+      document.getElementById("cdSeconds").textContent = "00";
+    } else {
+      const totalSec = Math.floor(diffMs / 1000);
+      hrs = Math.floor((totalSec % 86400) / 3600);
+      mins = Math.floor((totalSec % 3600) / 60);
+      secs = totalSec % 60;
+
+      document.getElementById("cdCalendarDays").textContent = String(Math.max(0, calDays));
+      document.getElementById("cdHours").textContent = pad(hrs);
+      document.getElementById("cdMinutes").textContent = pad(mins);
+      document.getElementById("cdSeconds").textContent = pad(secs);
+    }
+
+    const remainingPapers = DATA.subjects.filter((s) => calendarDaysBetween(hk.ymd, s.date) >= 0);
+    const firstSpan =
+      remainingPapers.length > 0 ? Math.max(0, calendarDaysBetween(hk.ymd, remainingPapers[0].date)) : 0;
+    const perPaper =
+      remainingPapers.length > 0 ? (firstSpan / remainingPapers.length).toFixed(1) : "0.0";
+
+    document.getElementById("remainingPapersLabel").textContent =
+      remainingPapers.length + (remainingPapers.length === 1 ? " paper left" : " papers left");
+    document.getElementById("daysPerPaperVal").textContent = perPaper + " days";
+
+    const totalJourney = Math.max(1, calendarDaysBetween(DATA.matrixStartDate, "2027-04-09"));
+    const journeyElapsed = Math.min(
+      totalJourney,
+      Math.max(0, calendarDaysBetween(DATA.matrixStartDate, hk.ymd))
+    );
+    document.getElementById("overallJourneyBar").style.width =
+      Math.round((journeyElapsed / totalJourney) * 100) + "%";
+
+    const secToday = hk.hours * 3600 + hk.minutes * 60 + hk.seconds;
+    const secLeftToday = Math.max(0, 86400 - secToday);
+    const pctGone = Math.round((secToday / 86400) * 100);
+    const rH = Math.floor(secLeftToday / 3600);
+    const rM = Math.floor((secLeftToday % 3600) / 60);
+    const rS = secLeftToday % 60;
+
+    document.getElementById("todayPctGone").textContent = pctGone + "% gone";
+    document.getElementById("todayRemainingClock").textContent =
+      rH + "h " + pad(rM) + "m " + pad(rS) + "s";
+    document.getElementById("todayGoneBar").style.width = pctGone + "%";
+
+    // Sync iPad / iPhone Desk Stand Overlay
+    document.getElementById("deskSubjectLabel").textContent =
+      subject.name.toUpperCase() + " • " + subject.displayDate.toUpperCase();
+    document.getElementById("deskBigDays").textContent =
+      calDays < 0 ? "FINISHED" : calDays === 0 ? "EXAM TODAY" : calDays + (calDays === 1 ? " DAY" : " DAYS");
+    document.getElementById("deskSubClock").textContent =
+      pad(hrs) + "h " + pad(mins) + "m " + pad(secs) + "s • Tonight left: " + rH + "h " + pad(rM) + "m";
+  }
+
+  let lastRenderedYMD = null;
+
+  function updateAllLiveViews() {
+    const clock = getActiveClock();
+    updateLiveHero();
+    if (lastRenderedYMD !== clock.hk.ymd) {
+      lastRenderedYMD = clock.hk.ymd;
+      updatePhaseBanner(clock.hk.ymd);
+      renderSubjectsGrid(clock.hk.ymd);
+      renderKeyMilestones(clock.hk.ymd);
+      renderCountdownMatrix(clock.hk.ymd);
+      renderStreakAndMinutes();
+    }
+  }
+
+  // Focus Sprint Timer + Web Audio Chime + Study Streak
+  let timerPresetMins = 25;
+  let timerRemainingSec = 25 * 60;
+  let timerRunning = false;
+  let timerInterval = null;
+
+  function playCompletionChime() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.14);
+        osc.stop(ctx.currentTime + idx * 0.14 + 0.5);
+      });
+    } catch (_) {}
+  }
+
+  function renderTimerClock() {
+    const mins = Math.floor(timerRemainingSec / 60);
+    const secs = timerRemainingSec % 60;
+    const formatted = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+    document.getElementById("timerClock").textContent = formatted;
+    document.getElementById("deskSprintClock").textContent = formatted;
+
+    if (timerRunning) {
+      const subjSelect = document.getElementById("timerSubjectSelect");
+      const subjName = subjSelect.options[subjSelect.selectedIndex]?.text || "Study";
+      document.title = formatted + " • " + subjName + " | DSE 2027";
+    } else {
+      document.title = "2027 HKDSE Countdown & Study Command Center";
+    }
+  }
+
+  function setTimerPreset(mins) {
+    if (timerInterval) clearInterval(timerInterval);
+    timerRunning = false;
+    timerPresetMins = mins;
+    timerRemainingSec = mins * 60;
+    document.getElementById("timerStartPauseBtn").textContent = "Start";
+    document.getElementById("deskStartSprintBtn").textContent = "Start Sprint";
+    document.getElementById("timerStatusText").textContent =
+      mins === 5 ? "Short screen-free breather" : "Ready — lock in for " + mins + " minutes";
+    document.querySelectorAll(".preset-row .pill").forEach((b) => {
+      b.classList.toggle("active", Number(b.getAttribute("data-mins")) === mins);
+    });
+    syncWakeLock();
+    renderTimerClock();
+  }
+
+  function recordStudyMinutes(mins, subjId) {
+    if (mins <= 5) return;
+    const todayYMD = getHKNowParts(Date.now()).ymd;
+    state.dailyMinutes[todayYMD] = (state.dailyMinutes[todayYMD] || 0) + mins;
+    state.subjectMinutes[subjId] = (state.subjectMinutes[subjId] || 0) + mins;
+    saveState();
+    renderStreakAndMinutes();
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById("timerStartPauseBtn");
+    const deskBtn = document.getElementById("deskStartSprintBtn");
+    const status = document.getElementById("timerStatusText");
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      btn.textContent = "Resume";
+      deskBtn.textContent = "Resume";
+      status.textContent = "Paused — don't let momentum slip!";
+      syncWakeLock();
+      renderTimerClock();
+      return;
+    }
+
+    timerRunning = true;
+    btn.textContent = "Pause";
+    deskBtn.textContent = "Pause";
+    status.textContent = "🔥 Locked in — screen stays awake, pen moving!";
+    syncWakeLock();
+    renderTimerClock();
+
+    timerInterval = setInterval(() => {
+      timerRemainingSec -= 1;
+      if (timerRemainingSec <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerRemainingSec = 0;
+        renderTimerClock();
+        btn.textContent = "Start Again";
+        deskBtn.textContent = "Start Sprint";
+        const subjId = document.getElementById("timerSubjectSelect").value;
+        recordStudyMinutes(timerPresetMins, subjId);
+        playCompletionChime();
+        status.textContent = "✅ Sprint complete! +" + timerPresetMins + "m logged to your streak!";
+        timerRemainingSec = timerPresetMins * 60;
+        syncWakeLock();
+        return;
+      }
+      renderTimerClock();
+    }, 1000);
+  }
+
+  function computeStreak() {
+    const realToday = getHKNowParts(Date.now()).ymd;
+    let count = 0;
+    let cursorMs = parseYMDToUTC(realToday);
+    if (!(state.dailyMinutes[realToday] > 0)) {
+      cursorMs -= 86400000;
+    }
+    while (true) {
+      const d = new Date(cursorMs);
+      const ymd =
+        d.getUTCFullYear() +
+        "-" +
+        String(d.getUTCMonth() + 1).padStart(2, "0") +
+        "-" +
+        String(d.getUTCDate()).padStart(2, "0");
+      if (state.dailyMinutes[ymd] > 0) {
+        count += 1;
+        cursorMs -= 86400000;
+      } else {
+        break;
+      }
+    }
+    return count;
+  }
+
+  function renderStreakAndMinutes() {
+    const realToday = getHKNowParts(Date.now()).ymd;
+    const todayMins = state.dailyMinutes[realToday] || 0;
+    const streak = computeStreak();
+
+    document.getElementById("streakDisplay").textContent = streak + "d streak";
+    document.getElementById("todayMinutesDisplay").textContent = todayMins + "m today";
+
+    const summaryParts = DATA.subjects
+      .map((s) => {
+        const m = state.subjectMinutes[s.id] || 0;
+        return m > 0 ? `${s.name}: ${m}m` : null;
+      })
+      .filter(Boolean);
+
+    document.getElementById("subjectMinutesSummary").textContent =
+      summaryParts.length > 0
+        ? "Logged focus time: " + summaryParts.join(" • ")
+        : "Complete a focus sprint to build your daily HKDSE study streak.";
+  }
+
+  function initTimerControls() {
+    const select = document.getElementById("timerSubjectSelect");
+    select.innerHTML = DATA.subjects
+      .map((s) => `<option value="${s.id}">${s.name}</option>`)
+      .join("");
+
+    document.getElementById("timerStartPauseBtn").addEventListener("click", toggleTimer);
+    document.getElementById("deskStartSprintBtn").addEventListener("click", toggleTimer);
+    document.getElementById("timerResetBtn").addEventListener("click", () => setTimerPreset(timerPresetMins));
+    document.querySelectorAll(".preset-row .pill").forEach((btn) => {
+      btn.addEventListener("click", () => setTimerPreset(Number(btn.getAttribute("data-mins"))));
+    });
+    renderTimerClock();
+  }
+
+  // Daily Non-Negotiable Todos
+  function renderTodos() {
+    const list = document.getElementById("todoList");
+    const todos = state.todos || [];
+    const doneCount = todos.filter((t) => t.done).length;
+    document.getElementById("todoProgressLabel").textContent = doneCount + " / " + todos.length + " done";
+
+    list.innerHTML = todos
+      .map(
+        (t) => `
+      <li class="todo-item ${t.done ? "done" : ""}">
+        <label>
+          <input type="checkbox" data-todo-toggle="${t.id}" ${t.done ? "checked" : ""} />
+          <span>${t.text.replace(/</g, "&lt;")}</span>
+        </label>
+        <button class="btn btn-xs" data-todo-del="${t.id}" type="button" title="Remove">✕</button>
+      </li>
+    `
+      )
+      .join("");
+
+    list.querySelectorAll("input[data-todo-toggle]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.getAttribute("data-todo-toggle");
+        const item = state.todos.find((x) => x.id === id);
+        if (item) item.done = cb.checked;
+        saveState();
+        renderTodos();
+      });
+    });
+
+    list.querySelectorAll("button[data-todo-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-todo-del");
+        state.todos = state.todos.filter((x) => x.id !== id);
+        saveState();
+        renderTodos();
+      });
+    });
+  }
+
+  function initTodos() {
+    const input = document.getElementById("todoInput");
+    const add = () => {
+      const val = input.value.trim();
+      if (!val) return;
+      state.todos.push({ id: "t-" + Date.now(), text: val, done: false });
+      input.value = "";
+      saveState();
+      renderTodos();
+    };
+    document.getElementById("addTodoBtn").addEventListener("click", add);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") add();
+    });
+    renderTodos();
+  }
+
+  // Apple / iCloud Calendar (.ics) Generator for all 6 Exams + 4 Strategic Milestones
+  function generateICS() {
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//HKDSE 2027 Countdown//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "X-WR-CALNAME:2027 HKDSE Exams & Milestones",
+      "X-WR-TIMEZONE:Asia/Hong_Kong"
+    ];
+
+    const stamp = "20261204T000000Z";
+
+    DATA.subjects.forEach((s) => {
+      const compact = s.date.replace(/-/g, "");
+      // 08:30 HKT = 00:30 UTC, 12:30 HKT = 04:30 UTC
+      lines.push(
+        "BEGIN:VEVENT",
+        "UID:hkdse2027-exam-" + s.id + "@dse2027.local",
+        "DTSTAMP:" + stamp,
+        "DTSTART:" + compact + "T003000Z",
+        "DTEND:" + compact + "T043000Z",
+        "SUMMARY:📝 HKDSE Exam: " + s.name,
+        "DESCRIPTION:" + s.fullName + " — " + s.tip,
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Tomorrow 8:30 AM: HKDSE " + s.name,
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT90M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:7:00 AM Check: HKDSE " + s.name + " starts at 8:30 AM!",
+        "END:VALARM",
+        "END:VEVENT"
+      );
+    });
+
+    DATA.keyMilestones.forEach((m) => {
+      const compact = m.date.replace(/-/g, "");
+      lines.push(
+        "BEGIN:VEVENT",
+        "UID:hkdse2027-ms-" + m.id + "@dse2027.local",
+        "DTSTAMP:" + stamp,
+        "DTSTART;VALUE=DATE:" + compact,
+        "SUMMARY:🚩 DSE Milestone: " + m.title,
+        "DESCRIPTION:" + m.description,
+        "BEGIN:VALARM",
+        "TRIGGER:PT8H",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:HKDSE Milestone Today: " + m.title,
+        "END:VALARM",
+        "END:VEVENT"
+      );
+    });
+
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  // Desk Stand Mode + iPhone/iPad Setup & Sync Modal
+  function initIOSAndDeskFeatures() {
+    const deskOverlay = document.getElementById("deskOverlay");
+    document.getElementById("deskStandBtn").addEventListener("click", () => {
+      deskModeOpen = true;
+      deskOverlay.classList.add("open");
+      syncWakeLock();
+    });
+    document.getElementById("closeDeskBtn").addEventListener("click", () => {
+      deskModeOpen = false;
+      deskOverlay.classList.remove("open");
+      syncWakeLock();
+    });
+
+    const iosModal = document.getElementById("iosModal");
+    const isStandalone =
+      window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+    if (isStandalone) {
+      document.getElementById("pwaInstalledStatus").innerHTML =
+        "✅ <strong>Installed on Home Screen!</strong> You are running full-screen standalone mode with offline support.";
+    }
+
+    document.getElementById("iosHubBtn").addEventListener("click", () => {
+      iosModal.classList.add("open");
+    });
+    document.getElementById("closeIosModalBtn").addEventListener("click", () => {
+      iosModal.classList.remove("open");
+    });
+    iosModal.addEventListener("click", (e) => {
+      if (e.target === iosModal) iosModal.classList.remove("open");
+    });
+
+    // Export .ics to Apple Calendar
+    document.getElementById("exportIcsBtn").addEventListener("click", () => {
+      const icsContent = generateICS();
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hkdse-2027-schedule.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    });
+
+    // Cross-device backup share / import (iPhone <-> iPad)
+    const msgEl = document.getElementById("backupStatusMsg");
+    const codeInput = document.getElementById("backupCodeInput");
+
+    document.getElementById("shareBackupBtn").addEventListener("click", async () => {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      codeInput.value = payload;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "DSE 2027 Progress Backup",
+            text: payload
+          });
+          msgEl.textContent = "✅ Shared! Paste this code on your other device (iPad/iPhone).";
+          return;
+        } catch (_) {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(payload);
+          msgEl.textContent = "✅ Backup code copied to clipboard! AirDrop/paste on your iPad or iPhone.";
+          return;
+        } catch (_) {}
+      }
+      codeInput.select();
+      msgEl.textContent = "Copy the highlighted backup code above.";
+    });
+
+    document.getElementById("importBackupBtn").addEventListener("click", () => {
+      const raw = codeInput.value.trim();
+      if (!raw) {
+        msgEl.textContent = "Paste a backup code into the box below first.";
+        return;
+      }
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (parsed && typeof parsed === "object") {
+          state = Object.assign({}, state, parsed);
+          saveState();
+          applyTheme();
+          renderHeroSubjectPills();
+          renderTodos();
+          lastRenderedYMD = null;
+          updateAllLiveViews();
+          msgEl.textContent = "✅ Restored streak, quotes, tasks, and subject readiness!";
+        }
+      } catch (_) {
+        msgEl.textContent = "⚠️ Invalid backup code — please copy the full code and try again.";
+      }
+    });
+  }
+
+  // Top Controls
+  function initTopControls() {
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    const simInput = document.getElementById("simDateInput");
+    const simBanner = document.getElementById("simBanner");
+    const simBannerText = document.getElementById("simBannerText");
+
+    simInput.addEventListener("change", () => {
+      if (!simInput.value) {
+        simulatedYMD = null;
+        simBanner.classList.remove("active");
+      } else {
+        simulatedYMD = simInput.value;
+        simBanner.classList.add("active");
+        simBannerText.textContent =
+          "🔭 Previewing as of " + formatPrettyDate(simulatedYMD);
+        displayQuote(
+          pickDailyQuote(simulatedYMD),
+          "⚡ Quote of the Day • " + formatPrettyDate(simulatedYMD)
+        );
+      }
+      lastRenderedYMD = null;
+      updateAllLiveViews();
+    });
+
+    document.getElementById("resetSimBtn").addEventListener("click", () => {
+      simulatedYMD = null;
+      simInput.value = "";
+      simBanner.classList.remove("active");
+      lastRenderedYMD = null;
+      const realHK = getHKNowParts(Date.now());
+      displayQuote(
+        pickDailyQuote(realHK.ymd),
+        "⚡ Quote of the Day • " + formatPrettyDate(realHK.ymd)
+      );
+      updateAllLiveViews();
+    });
+  }
+
+  // Boot
+  applyTheme();
+  initMobileNav();
+  initTopControls();
+  initIOSAndDeskFeatures();
+  renderHeroSubjectPills();
+  initQuoteControls();
+  initTimerControls();
+  initTodos();
+  updateAllLiveViews();
+  setInterval(updateAllLiveViews, 1000);
+})();
+(function () {
+  var isStandalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  var dismissed = false;
+  try { dismissed = localStorage.getItem("hkdse_hide_a2hs") === "1"; } catch (_) {}
+  var banner = document.getElementById("a2hsBanner");
+  var closeBtn = document.getElementById("closeA2hsBtn");
+  if (banner && !isStandalone && !dismissed) {
+    banner.classList.add("show");
+  }
+  if (closeBtn && banner) {
+    closeBtn.addEventListener("click", function () {
+      banner.classList.remove("show");
+      try { localStorage.setItem("hkdse_hide_a2hs", "1"); } catch (_) {}
+    });
+  }
+})();
+
+</script>
+</body>
+</html>

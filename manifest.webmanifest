@@ -1,0 +1,24 @@
+{
+  "name": "2027 HKDSE Countdown & Study Urge",
+  "short_name": "DSE 2027",
+  "description": "2027 HKDSE Countdown, Daily Motivational Study Quotes, Focus Sprint Timer & Bi-Weekly Matrix",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080d1a",
+  "theme_color": "#080d1a",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
